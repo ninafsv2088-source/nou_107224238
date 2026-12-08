@@ -1,17 +1,1908 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>羅淑玲</title>
-  </head>
-  <body>
-    <h1>我的學號是107224238</h1>
-    <h2>我的學號是107224238</h2>
-    <h3>我的名字是羅淑玲</h3>
-    <h3>hIHIHI</h3>
-    <a href="http://www.goole.com">Google搜尋</a>
-    <br>
-    <a href="http://" target="_blank" rel="noopener noreferrer">Google</a>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竹玲蕃茄園 | 退休慢活田園與一分地計畫執行書</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts (Noto Sans TC & Noto Serif TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        earth: {
+                            50: '#FAF8F5',
+                            100: '#F3EFEA',
+                            200: '#E5DDD3',
+                            300: '#D1C3B2',
+                            700: '#5C4D3C',
+                            800: '#423629',
+                            900: '#2E251C',
+                        },
+                        tomato: {
+                            50: '#FEF2F2',
+                            100: '#FDE3E3',
+                            500: '#E04F3E',
+                            600: '#C83B2B',
+                            700: '#A62D20',
+                        },
+                        leaf: {
+                            50: '#F2F7F2',
+                            100: '#E0ECE0',
+                            500: '#4A7C59',
+                            600: '#3B6648',
+                            700: '#2D4F37',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 列印樣式優化：列印計畫執行書時隱藏導覽列與非必要按鈕 */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #plan-section, #plan-section * {
+                visibility: visible;
+            }
+            #plan-section {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 0 !important;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-earth-50 text-earth-900 font-sans antialiased text-base md:text-lg leading-relaxed">
+
+    <!-- 頂部訊息提示框 (取代 alert) -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-leaf-700 text-white px-6 py-4 rounded-2xl shadow-xl flex items-center space-x-3 border border-leaf-500">
+            <span class="text-2xl">🍅</span>
+            <span id="toast-text" class="font-medium text-base">訊息內容</span>
+        </div>
+    </div>
+
+    <!-- 1. 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-earth-50/95 backdrop-blur-md border-b border-earth-200 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 網站標題與圖示 -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 bg-tomato-500 rounded-2xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C11.5 2 11 2.19 10.59 2.59C9.8 3.38 9.8 4.65 10.59 5.44C9.24 5.15 7.77 5.5 6.72 6.55C4.5 8.77 4.5 13.5 7.5 17.5C9.5 20.17 11.2 21 12 21C12.8 21 14.5 20.17 16.5 17.5C19.5 13.5 19.5 8.77 17.28 6.55C16.23 5.5 14.76 5.15 13.41 5.44C14.2 4.65 14.2 3.38 13.41 2.59C13 2.19 12.5 2 12 2ZM12 4.5L13 6.5L15 6L13.5 7.5L14.5 9.5L12 8.5L9.5 9.5L10.5 7.5L9 6L11 6.5L12 4.5Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-2xl text-earth-900 tracking-wide block">竹玲蕃茄園</span>
+                        <span class="text-xs text-leaf-700 font-medium tracking-wider block">一分地的退休田園夢</span>
+                    </div>
+                </a>
+
+                <!-- 電腦版導覽連結 -->
+                <nav class="hidden md:flex items-center space-x-1.5 lg:space-x-2">
+                    <a href="#home" class="px-3 py-2 rounded-xl text-earth-800 hover:bg-earth-200/70 hover:text-tomato-600 font-medium transition-colors text-base">首頁</a>
+                    <a href="#about" class="px-3 py-2 rounded-xl text-earth-800 hover:bg-earth-200/70 hover:text-tomato-600 font-medium transition-colors text-base">關於園主</a>
+                    <a href="#plan-section" class="px-3 py-2 rounded-xl bg-tomato-50 text-tomato-700 hover:bg-tomato-100 font-bold transition-colors border border-tomato-200 text-base">📋 計畫執行書</a>
+                    <a href="#journal" class="px-3 py-2 rounded-xl text-earth-800 hover:bg-earth-200/70 hover:text-tomato-600 font-medium transition-colors text-base">栽培日誌</a>
+                    <a href="#tools-section" class="px-3 py-2 rounded-xl bg-leaf-50 text-leaf-700 hover:bg-leaf-100 font-bold transition-colors border border-leaf-200 text-base">💱 小工具</a>
+                    <a href="#game-section" class="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold transition-colors border border-amber-300 text-base">🎮 小遊戲</a>
+                    <a href="#contact" class="px-3 py-2 rounded-xl text-earth-800 hover:bg-earth-200/70 hover:text-tomato-600 font-medium transition-colors text-base">聯絡分享</a>
+                </nav>
+
+                <!-- 手機版選單按鈕 -->
+                <button id="mobile-menu-btn" class="md:hidden p-3 rounded-xl text-earth-800 hover:bg-earth-200 focus:outline-none" aria-label="開啟選單">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-earth-100 border-b border-earth-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-earth-900 font-medium hover:bg-earth-200">首頁</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-earth-900 font-medium hover:bg-earth-200">關於園主</a>
+            <a href="#plan-section" class="mobile-link block px-4 py-3 rounded-xl bg-tomato-500 text-white font-bold">📋 計畫執行書（一分地規劃）</a>
+            <a href="#journal" class="mobile-link block px-4 py-3 rounded-xl text-earth-900 font-medium hover:bg-earth-200">栽培日誌與品種</a>
+            <a href="#tools-section" class="mobile-link block px-4 py-3 rounded-xl bg-leaf-600 text-white font-bold">💱 小工具（外匯換算計算機）</a>
+            <a href="#game-section" class="mobile-link block px-4 py-3 rounded-xl bg-amber-600 text-white font-bold">🎮 小遊戲（蕃茄園方塊消除樂）</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-earth-900 font-medium hover:bg-earth-200">聯絡與分享</a>
+        </div>
+    </header>
+
+    <!-- 2. 首頁主視覺 (Hero Section) -->
+    <section id="home" class="relative py-10 md:py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-leaf-50 via-earth-50 to-earth-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- 左側文字介紹 -->
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-leaf-100 text-leaf-700 px-4 py-2 rounded-full text-sm font-bold border border-leaf-500/20">
+                        <span>🌱 友善自然農法</span>
+                        <span>•</span>
+                        <span>一分地田園實踐</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-earth-900 leading-tight">
+                        歡迎來到<br>
+                        <span class="text-tomato-600">竹玲蕃茄園</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-earth-700 leading-relaxed font-medium">
+                        「退休後的慢活田園夢，在一分地上悉心呵護每一顆陽光蕃茄。」
+                    </p>
+                    
+                    <p class="text-base text-earth-700 leading-relaxed">
+                        從職場退下後，我們選擇走進陽光與泥土裡。搭建起一排排堅固的竹架，種下飽滿紅潤的蕃茄與搖曳的波斯菊，在這裡記錄汗水、分享豐收的喜悅。
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#plan-section" class="px-7 py-4 bg-tomato-600 hover:bg-tomato-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all text-center flex items-center justify-center space-x-2">
+                            <span>📋 檢視一分地計畫執行書</span>
+                        </a>
+                        <a href="#journal" class="px-7 py-4 bg-white hover:bg-earth-100 text-earth-800 font-bold rounded-2xl border-2 border-earth-200 transition-all text-center">
+                            📖 閱讀園主日誌
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側首頁主視覺圖片卡片 (重現並支援上傳替換園主照片) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white p-3 sm:p-4 rounded-3xl shadow-2xl border border-earth-200 relative group">
+                        <!-- 圖片顯示容器 -->
+                        <div class="relative rounded-2xl overflow-hidden bg-leaf-100 aspect-[4/3] w-full shadow-inner">
+                            <!-- 預設顯示您提供的「竹玲蕃茄園 (AI課)」場景插畫/照片重現，並可透過下方按鈕一鍵載入您電腦中的原圖 -->
+                            <img id="hero-garden-photo" src="" alt="竹玲蕃茄園實景照片" class="w-full h-full object-cover hidden">
+                            
+                            <!-- 高精細重現您上傳的「竹玲蕃茄園 (AI課)」主視覺畫面 (當尚未選擇本機檔案時預設展示) -->
+                            <svg id="hero-garden-svg" viewBox="0 0 800 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3B82F6"/>
+                                        <stop offset="65%" stop-color="#93C5FD"/>
+                                        <stop offset="100%" stop-color="#E0F2FE"/>
+                                    </linearGradient>
+                                    <linearGradient id="soilGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#926C4A"/>
+                                        <stop offset="50%" stop-color="#B08968"/>
+                                        <stop offset="100%" stop-color="#7F5539"/>
+                                    </linearGradient>
+                                    <linearGradient id="woodSign" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#DFBE99"/>
+                                        <stop offset="50%" stop-color="#D4AE82"/>
+                                        <stop offset="100%" stop-color="#C49A6C"/>
+                                    </linearGradient>
+                                    <radialGradient id="redTomato" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#FF7B6B"/>
+                                        <stop offset="45%" stop-color="#E03122"/>
+                                        <stop offset="100%" stop-color="#991B1B"/>
+                                    </radialGradient>
+                                    <radialGradient id="greenTomato" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#BEF264"/>
+                                        <stop offset="60%" stop-color="#65A30D"/>
+                                        <stop offset="100%" stop-color="#3F6212"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- 藍天白雲背景 -->
+                                <rect width="800" height="420" fill="url(#skyGrad)"/>
+                                <g fill="#FFFFFF" opacity="0.85">
+                                    <circle cx="580" cy="110" r="45"/>
+                                    <circle cx="625" cy="100" r="55"/>
+                                    <circle cx="675" cy="115" r="42"/>
+                                    <circle cx="715" cy="125" r="35"/>
+                                    <circle cx="210" cy="85" r="30"/>
+                                    <circle cx="245" cy="80" r="38"/>
+                                    <circle cx="280" cy="90" r="28"/>
+                                </g>
+
+                                <!-- 遠方青山 -->
+                                <path d="M250 280 Q380 170 500 240 Q640 160 800 220 L800 380 L250 380 Z" fill="#4D7C0F" opacity="0.85"/>
+                                <path d="M320 310 Q460 210 620 270 Q720 220 800 250 L800 400 L320 400 Z" fill="#3F6212"/>
+
+                                <!-- 中間泥土小徑 -->
+                                <polygon points="270,600 420,300 465,300 560,600" fill="url(#soilGrad)"/>
+                                <!-- 小徑石子與紋理 -->
+                                <ellipse cx="410" cy="480" rx="18" ry="6" fill="#7F5539" opacity="0.5"/>
+                                <ellipse cx="450" cy="540" rx="25" ry="8" fill="#6F4E37" opacity="0.5"/>
+                                <ellipse cx="390" cy="410" rx="12" ry="4" fill="#7F5539" opacity="0.4"/>
+
+                                <!-- 左側與遠處竹架蕃茄叢綠葉底色 -->
+                                <path d="M0 60 L380 230 L380 420 L0 600 Z" fill="#365314"/>
+                                <path d="M0 90 Q180 150 390 250 L370 460 L0 600 Z" fill="#4D7C0F"/>
+                                <path d="M465 240 L800 120 L800 600 L475 430 Z" fill="#3F6212"/>
+
+                                <!-- 竹架橫桿與立柱 (透視延伸) -->
+                                <!-- 遠景竹柱 -->
+                                <line x1="385" y1="205" x2="385" y2="390" stroke="#D9B982" stroke-width="6"/>
+                                <line x1="340" y1="165" x2="340" y2="440" stroke="#DFC28D" stroke-width="9"/>
+                                <line x1="275" y1="105" x2="275" y2="510" stroke="#E5CA98" stroke-width="13"/>
+                                <!-- 前景主竹架 -->
+                                <line x1="170" y1="20" x2="170" y2="600" stroke="#E6C994" stroke-width="18"/>
+                                <line x1="55" y1="0" x2="75" y2="600" stroke="#EDD3A3" stroke-width="24"/>
+                                <!-- 橫向竹竿 -->
+                                <line x1="0" y1="90" x2="410" y2="255" stroke="#E5CA98" stroke-width="14"/>
+                                <line x1="0" y1="250" x2="400" y2="320" stroke="#D8B880" stroke-width="10"/>
+                                <!-- 麻繩綁結 -->
+                                <ellipse cx="62" cy="115" rx="16" ry="10" fill="none" stroke="#78350F" stroke-width="5"/>
+                                <ellipse cx="170" cy="158" rx="12" ry="8" fill="none" stroke="#78350F" stroke-width="4"/>
+
+                                <!-- 繁茂的蕃茄葉片叢 -->
+                                <g fill="#65A30D">
+                                    <circle cx="95" cy="180" r="35"/><circle cx="140" cy="210" r="40"/><circle cx="40" cy="240" r="38"/>
+                                    <circle cx="210" cy="230" r="36"/><circle cx="250" cy="270" r="34"/><circle cx="120" cy="310" r="45"/>
+                                    <circle cx="195" cy="340" r="42"/><circle cx="80" cy="400" r="48"/><circle cx="165" cy="440" r="46"/>
+                                    <circle cx="240" cy="390" r="38"/><circle cx="300" cy="310" r="30"/><circle cx="330" cy="340" r="25"/>
+                                </g>
+                                <g fill="#84CC16" opacity="0.75">
+                                    <circle cx="110" cy="165" r="22"/><circle cx="155" cy="245" r="26"/><circle cx="65" cy="290" r="28"/>
+                                    <circle cx="145" cy="375" r="30"/><circle cx="225" cy="315" r="24"/><circle cx="115" cy="470" r="32"/>
+                                </g>
+
+                                <!-- 結實纍纍的紅綠蕃茄 -->
+                                <!-- 左上果串 -->
+                                <circle cx="82" cy="165" r="13" fill="url(#greenTomato)"/>
+                                <circle cx="122" cy="232" r="22" fill="url(#redTomato)"/>
+                                <circle cx="165" cy="240" r="20" fill="url(#redTomato)"/>
+                                <circle cx="136" cy="268" r="18" fill="url(#greenTomato)"/>
+                                <circle cx="162" cy="272" r="17" fill="url(#greenTomato)"/>
+                                <!-- 左中果實 -->
+                                <circle cx="32" cy="322" r="22" fill="url(#redTomato)"/>
+                                <circle cx="222" cy="328" r="18" fill="#F97316"/>
+                                <circle cx="252" cy="336" r="19" fill="url(#redTomato)"/>
+                                <!-- 左下大果串 -->
+                                <circle cx="142" cy="410" r="24" fill="url(#redTomato)"/>
+                                <circle cx="182" cy="412" r="22" fill="url(#redTomato)"/>
+                                <circle cx="152" cy="452" r="23" fill="url(#redTomato)"/>
+                                <circle cx="188" cy="448" r="20" fill="url(#greenTomato)"/>
+                                <circle cx="145" cy="492" r="21" fill="#EA580C"/>
+                                <circle cx="178" cy="490" r="20" fill="url(#redTomato)"/>
+                                <!-- 中景蕃茄點綴 -->
+                                <circle cx="305" cy="340" r="12" fill="url(#redTomato)"/>
+                                <circle cx="322" cy="348" r="11" fill="url(#redTomato)"/>
+                                <circle cx="290" cy="465" r="15" fill="url(#redTomato)"/>
+                                <circle cx="315" cy="472" r="14" fill="url(#redTomato)"/>
+
+                                <!-- 紅色手寫字樣 (AI課) -->
+                                <text x="435" y="75" font-family="'Noto Sans TC', sans-serif" font-size="54" font-weight="bold" fill="#EF4444" text-anchor="middle" letter-spacing="2">(AI課)</text>
+
+                                <!-- 右側木牌支柱 -->
+                                <rect x="515" y="150" width="32" height="450" rx="4" fill="#9C6B3B" stroke="#784E27" stroke-width="2"/>
+                                <rect x="720" y="135" width="34" height="465" rx="4" fill="#9C6B3B" stroke="#784E27" stroke-width="2"/>
+
+                                <!-- 「竹玲蕃茄園」木質招牌 -->
+                                <g transform="rotate(-1.5 630 275)">
+                                    <rect x="468" y="175" width="325" height="215" rx="10" fill="url(#woodSign)" stroke="#8B5A2B" stroke-width="4"/>
+                                    <!-- 木紋線條 -->
+                                    <line x1="472" y1="245" x2="790" y2="245" stroke="#B08456" stroke-width="2.5"/>
+                                    <line x1="472" y1="318" x2="790" y2="318" stroke="#B08456" stroke-width="2.5"/>
+                                    <!-- 招牌釘子 -->
+                                    <circle cx="485" cy="192" r="4" fill="#5C4033"/>
+                                    <circle cx="775" cy="192" r="4" fill="#5C4033"/>
+                                    <circle cx="485" cy="372" r="4" fill="#5C4033"/>
+                                    <circle cx="775" cy="372" r="4" fill="#5C4033"/>
+
+                                    <!-- 綠色書法風「竹玲」 -->
+                                    <text x="595" y="255" font-family="'Noto Serif TC', serif" font-size="76" font-weight="700" fill="#166534" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" letter-spacing="12">竹玲</text>
+                                    <!-- 紅色書法風「蕃茄園」 -->
+                                    <text x="630" y="352" font-family="'Noto Serif TC', serif" font-size="76" font-weight="700" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" letter-spacing="6">蕃茄園</text>
+
+                                    <!-- 木牌右上角兩顆蕃茄插畫 -->
+                                    <circle cx="722" cy="252" r="24" fill="url(#redTomato)"/>
+                                    <circle cx="760" cy="232" r="28" fill="url(#redTomato)"/>
+                                    <path d="M760 204 L750 192 M760 204 L772 192 M760 204 L760 188" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- 右下角草叢與粉紫波斯菊花叢 -->
+                                <g fill="#3F6212">
+                                    <circle cx="560" cy="540" r="65"/><circle cx="660" cy="520" r="75"/><circle cx="760" cy="530" r="70"/>
+                                    <circle cx="620" cy="580" r="65"/><circle cx="730" cy="580" r="70"/>
+                                </g>
+                                <!-- 波斯菊花朵 -->
+                                <g transform="translate(645, 495)">
+                                    <circle cx="0" cy="-14" r="8" fill="#EC4899"/><circle cx="13" cy="-4" r="8" fill="#EC4899"/>
+                                    <circle cx="8" cy="11" r="8" fill="#EC4899"/><circle cx="-8" cy="11" r="8" fill="#EC4899"/>
+                                    <circle cx="-13" cy="-4" r="8" fill="#EC4899"/><circle cx="0" cy="0" r="6" fill="#FACC15"/>
+                                </g>
+                                <g transform="translate(705, 515)">
+                                    <circle cx="0" cy="-12" r="7" fill="#F472B6"/><circle cx="11" cy="-3" r="7" fill="#F472B6"/>
+                                    <circle cx="7" cy="9" r="7" fill="#F472B6"/><circle cx="-7" cy="9" r="7" fill="#F472B6"/>
+                                    <circle cx="-11" cy="-3" r="7" fill="#F472B6"/><circle cx="0" cy="0" r="5" fill="#FACC15"/>
+                                </g>
+                                <g transform="translate(615, 545)">
+                                    <circle cx="0" cy="-13" r="7" fill="#DB2777"/><circle cx="12" cy="-4" r="7" fill="#DB2777"/>
+                                    <circle cx="7" cy="10" r="7" fill="#DB2777"/><circle cx="-7" cy="10" r="7" fill="#DB2777"/>
+                                    <circle cx="-12" cy="-4" r="7" fill="#DB2777"/><circle cx="0" cy="0" r="5" fill="#FDE047"/>
+                                </g>
+                                <g transform="translate(745, 545)">
+                                    <circle cx="0" cy="-11" r="6" fill="#FCE7F3"/><circle cx="10" cy="-3" r="6" fill="#FCE7F3"/>
+                                    <circle cx="6" cy="9" r="6" fill="#FCE7F3"/><circle cx="-6" cy="9" r="6" fill="#FCE7F3"/>
+                                    <circle cx="-10" cy="-3" r="6" fill="#FCE7F3"/><circle cx="0" cy="0" r="4" fill="#FACC15"/>
+                                </g>
+                            </svg>
+
+                            <!-- 照片右下角浮水印標籤 -->
+                            <div class="absolute bottom-3 left-3 bg-earth-900/75 backdrop-blur-sm text-white px-4 py-1.5 rounded-xl text-sm font-medium">
+                                📍 竹玲蕃茄園・陽光竹架與波斯菊小徑
+                            </div>
+                        </div>
+
+                        <!-- 園主照片替換控制列 (方便隨時上傳您電腦裡的原圖) -->
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 no-print">
+                            <span class="text-sm text-earth-700">想換上最新拍攝的園區照片嗎？</span>
+                            <div class="flex items-center space-x-2">
+                                <label for="photo-upload" class="cursor-pointer inline-flex items-center space-x-1.5 bg-earth-100 hover:bg-earth-200 text-earth-800 px-4 py-2 rounded-xl text-sm font-bold transition-colors border border-earth-300">
+                                    <span>📷 選擇照片替換首頁主圖</span>
+                                </label>
+                                <input type="file" id="photo-upload" accept="image/*" class="hidden">
+                                <button id="reset-photo-btn" class="hidden text-sm text-tomato-600 hover:underline px-2 py-1 font-medium">恢復預設圖</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 關於園主 (退休生活與初心) -->
+    <section id="about" class="py-16 md:py-20 bg-white border-y border-earth-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-tomato-600 font-bold tracking-wider uppercase text-sm">ABOUT THE GARDENER</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-earth-900 mt-2">關於園主：退休後的第二人生</h2>
+                <div class="w-16 h-1.5 bg-tomato-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-earth-50 rounded-3xl p-6 sm:p-10 border border-earth-200 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-1 flex flex-col items-center text-center">
+                        <!-- 園主竹玲形象照片容器（位於「園主 竹玲」上方） -->
+                        <div class="relative w-56 sm:w-64 aspect-[4/3] rounded-3xl bg-leaf-100 border-4 border-white shadow-xl overflow-hidden mb-4 group">
+                            <!-- 使用者上傳本機照片時顯示 -->
+                            <img id="owner-garden-photo" src="" alt="園主竹玲在竹架蕃茄園捧著大蕃茄" class="w-full h-full object-cover hidden">
+
+                            <!-- 預設呈現「園主竹玲在竹架蕃茄園手捧大紅蕃茄」精緻插畫視覺 -->
+                            <svg id="owner-garden-svg" viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="ownerSky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3B82F6"/>
+                                        <stop offset="100%" stop-color="#DBEAFE"/>
+                                    </linearGradient>
+                                    <radialGradient id="bigTomatoGrad" cx="35%" cy="30%" r="65%">
+                                        <stop offset="0%" stop-color="#FF8A7A"/>
+                                        <stop offset="45%" stop-color="#E03122"/>
+                                        <stop offset="100%" stop-color="#991B1B"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- 藍天白雲背景 -->
+                                <rect width="400" height="210" fill="url(#ownerSky)"/>
+                                <circle cx="310" cy="52" r="24" fill="#FFFFFF" opacity="0.85"/>
+                                <circle cx="336" cy="48" r="28" fill="#FFFFFF" opacity="0.85"/>
+                                <circle cx="362" cy="55" r="20" fill="#FFFFFF" opacity="0.85"/>
+
+                                <!-- 遠景竹架與綠葉 -->
+                                <path d="M0 110 Q100 80 200 115 Q300 75 400 105 L400 300 L0 300 Z" fill="#3F6212"/>
+                                <line x1="45" y1="25" x2="60" y2="300" stroke="#E5CA98" stroke-width="10"/>
+                                <line x1="355" y1="25" x2="340" y2="300" stroke="#E5CA98" stroke-width="10"/>
+                                <line x1="0" y1="70" x2="145" y2="120" stroke="#D9B982" stroke-width="7"/>
+                                <line x1="400" y1="70" x2="255" y2="120" stroke="#D9B982" stroke-width="7"/>
+                                <g fill="#65A30D">
+                                    <circle cx="50" cy="110" r="28"/><circle cx="95" cy="135" r="30"/><circle cx="350" cy="115" r="30"/><circle cx="310" cy="145" r="26"/>
+                                </g>
+                                <!-- 背景小蕃茄 -->
+                                <circle cx="75" cy="128" r="10" fill="#DC2626"/>
+                                <circle cx="98" cy="142" r="9" fill="#EA580C"/>
+                                <circle cx="325" cy="135" r="10" fill="#DC2626"/>
+
+                                <!-- 園主竹玲親切人物造型 -->
+                                <!-- 頭髮後層 -->
+                                <path d="M152 102 C152 62, 248 62, 248 102 C252 128, 246 145, 236 150 L164 150 C154 145, 148 128, 152 102 Z" fill="#2E221B"/>
+                                <!-- 上衣與卡其圍裙 -->
+                                <path d="M122 295 C125 205, 150 172, 200 172 C250 172, 275 205, 278 295 Z" fill="#E7E0D6"/>
+                                <path d="M148 182 L252 182 L262 295 L138 295 Z" fill="#C7B299" stroke="#A68E74" stroke-width="2"/>
+                                <!-- 圍裙肩帶 -->
+                                <line x1="162" y1="173" x2="162" y2="195" stroke="#A68E74" stroke-width="8"/>
+                                <line x1="238" y1="173" x2="238" y2="195" stroke="#A68E74" stroke-width="8"/>
+                                <!-- 圍裙名牌字樣 -->
+                                <text x="234" y="218" font-family="'Noto Sans TC', sans-serif" font-size="11" font-weight="bold" fill="#423629" text-anchor="middle">園主 竹玲</text>
+
+                                <!-- 脖子與臉龐 -->
+                                <rect x="187" y="148" width="26" height="28" rx="10" fill="#F3C6A5"/>
+                                <ellipse cx="200" cy="114" rx="34" ry="40" fill="#FAD2B4"/>
+                                <!-- 瀏海 -->
+                                <path d="M165 104 C168 72, 232 72, 235 104 C222 86, 198 86, 165 104 Z" fill="#2E221B"/>
+                                <!-- 笑眼與親切微笑 -->
+                                <path d="M180 110 Q187 104 194 110" fill="none" stroke="#3B2B22" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M206 110 Q213 104 220 110" fill="none" stroke="#3B2B22" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="177" cy="121" r="5" fill="#F48C7F" opacity="0.45"/>
+                                <circle cx="223" cy="121" r="5" fill="#F48C7F" opacity="0.45"/>
+                                <path d="M187 128 Q200 142 213 128 Z" fill="#FFFFFF" stroke="#B94A3E" stroke-width="2"/>
+
+                                <!-- 雙手捧著碩大飽滿的紅蕃茄 -->
+                                <circle cx="196" cy="236" r="34" fill="url(#bigTomatoGrad)"/>
+                                <!-- 蕃茄蒂頭綠葉 -->
+                                <path d="M196 204 L182 194 M196 204 L210 194 M196 204 L196 190 M196 204 L184 210 M196 204 L208 210" stroke="#15803D" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- 園藝工作手套 -->
+                                <ellipse cx="163" cy="244" rx="14" ry="20" transform="rotate(-18 163 244)" fill="#E5DEC9" stroke="#9C8E78" stroke-width="2"/>
+                                <ellipse cx="229" cy="244" rx="14" ry="20" transform="rotate(18 229 244)" fill="#E5DEC9" stroke="#9C8E78" stroke-width="2"/>
+
+                                <!-- 右下角小木牌 -->
+                                <rect x="302" y="228" width="90" height="54" rx="5" fill="#D4AE82" stroke="#8B5A2B" stroke-width="2"/>
+                                <text x="347" y="251" font-family="'Noto Serif TC', serif" font-size="16" font-weight="bold" fill="#2E251C" text-anchor="middle">竹玲</text>
+                                <text x="347" y="270" font-family="'Noto Serif TC', serif" font-size="12" font-weight="bold" fill="#5C4D3C" text-anchor="middle">竹玲蕃茄園</text>
+                            </svg>
+
+                            <!-- 照片底部小標籤 -->
+                            <div class="absolute bottom-2 inset-x-2 bg-earth-900/70 backdrop-blur-xs text-white text-xs py-1 px-2.5 rounded-xl font-medium">
+                                🍅 親手呵護的飽滿大蕃茄
+                            </div>
+                        </div>
+
+                        <!-- 園主照片上傳與恢復控制按鈕 -->
+                        <div class="mb-3 flex items-center justify-center gap-2 no-print">
+                            <label for="owner-photo-upload" class="cursor-pointer inline-flex items-center space-x-1 bg-white hover:bg-earth-200 text-earth-800 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors border border-earth-300 shadow-xs">
+                                <span>📷 替換園主照片</span>
+                            </label>
+                            <input type="file" id="owner-photo-upload" accept="image/*" class="hidden">
+                            <button type="button" id="reset-owner-photo-btn" class="hidden text-xs text-tomato-600 hover:underline font-bold">恢復預設</button>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-bold text-earth-900">園主 竹玲</h3>
+                        <p class="text-leaf-700 font-medium mt-1">退休農夫・AI課程學習者</p>
+                        <div class="mt-4 flex flex-wrap justify-center gap-2">
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-bold text-earth-700 border border-earth-200">#友善耕作</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-bold text-earth-700 border border-earth-200">#一分地實踐</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-bold text-earth-700 border border-earth-200">#終身學習</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 space-y-4 text-earth-800">
+                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-leaf-700">
+                            「把照顧工作的心力，轉化為呵護土地的溫柔。」
+                        </h4>
+                        <p>
+                            退休後，一直夢想擁有一塊屬於自己的小農地。這「一分地」（約 293 坪）不大不小，剛剛好夠我每天清晨迎著微風散步巡田、親手綁竹架、修剪側芽，看著青澀的小果實一天天轉為飽滿紅潤。
+                        </p>
+                        <p>
+                            在這個園區裡，我不追求高產量的商業化種植，而是堅持<strong>自然友善農法</strong>，在田埂旁種滿波斯菊吸引蜜蜂授粉，用自製有機堆肥滋養土壤。同時我也報名了 AI 課程，學會用現代科技來規劃農園、記錄成長點滴，讓退休生活既踏實又充滿新意！
+                        </p>
+                        <div class="grid grid-cols-3 gap-3 pt-4">
+                            <div class="bg-white p-4 rounded-2xl text-center border border-earth-200">
+                                <div class="text-2xl sm:text-3xl font-bold text-tomato-600">1 分地</div>
+                                <div class="text-xs sm:text-sm text-earth-700 mt-1">約 293 坪園地</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl text-center border border-earth-200">
+                                <div class="text-2xl sm:text-3xl font-bold text-leaf-600">100%</div>
+                                <div class="text-xs sm:text-sm text-earth-700 mt-1">無農藥友善栽培</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl text-center border border-earth-200">
+                                <div class="text-2xl sm:text-3xl font-bold text-earth-800">3 大類</div>
+                                <div class="text-xs sm:text-sm text-earth-700 mt-1">精選美味蕃茄</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 核心重點欄位：計畫執行書（一分地蕃茄園規劃） -->
+    <section id="plan-section" class="py-16 md:py-24 bg-earth-100/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- 計畫書標題與列印操作列 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b-2 border-earth-300">
+                <div>
+                    <div class="inline-flex items-center space-x-2 bg-tomato-600 text-white px-4 py-1.5 rounded-xl text-sm font-bold mb-3">
+                        <span>📋 核心規劃文件</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-earth-900">
+                        竹玲蕃茄園：一分地計畫執行書
+                    </h2>
+                    <p class="text-earth-700 mt-2">
+                        基地面積：<strong>一分地（約 293.4 坪 / 969.9 平方公尺）</strong> ｜ 規劃執行人：園主 竹玲
+                    </p>
+                </div>
+                <div class="no-print flex flex-wrap gap-3">
+                    <button onclick="window.print()" class="px-5 py-3 bg-leaf-700 hover:bg-leaf-600 text-white font-bold rounded-2xl shadow-md transition-all flex items-center space-x-2">
+                        <span>🖨️ 列印 / 存成 PDF 計畫書</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 計畫書卡片容器 -->
+            <div class="space-y-10">
+
+                <!-- 壹、計畫緣起與三大核心目標 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-earth-200">
+                    <h3 class="font-serif text-2xl font-bold text-earth-900 flex items-center space-x-3 mb-6">
+                        <span class="w-9 h-9 rounded-xl bg-tomato-100 text-tomato-700 flex items-center justify-center text-lg">壹</span>
+                        <span>計畫緣起與核心目標</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-earth-50 p-6 rounded-2xl border border-earth-200">
+                            <div class="text-3xl mb-3">🌅</div>
+                            <h4 class="font-bold text-xl text-earth-900 mb-2">1. 退休身心健康圓夢</h4>
+                            <p class="text-earth-700 text-base">透過每日規律的田間勞動與日照，建立健康作息，在觀察植物生長的過程中獲得心靈平靜與成就感。</p>
+                        </div>
+                        <div class="bg-earth-50 p-6 rounded-2xl border border-earth-200">
+                            <div class="text-3xl mb-3">🍅</div>
+                            <h4 class="font-bold text-xl text-earth-900 mb-2">2. 食安自給與親友分享</h4>
+                            <p class="text-earth-700 text-base">生產無農藥殘留的安心鮮果，除了自家日常鮮食與手作蕃茄醬，更將豐收果實分送親友與鄰里共享。</p>
+                        </div>
+                        <div class="bg-earth-50 p-6 rounded-2xl border border-earth-200">
+                            <div class="text-3xl mb-3">🦋</div>
+                            <h4 class="font-bold text-xl text-earth-900 mb-2">3. 友善生態與永續土壤</h4>
+                            <p class="text-earth-700 text-base">採用竹架通風栽培、滴灌節水及綠肥輪作，營造有波斯菊、蜜蜂與蚯蚓共生的健康田園生態系。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 貳、一分地空間配置規劃 (含互動式平面配置示意圖) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-earth-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <h3 class="font-serif text-2xl font-bold text-earth-900 flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-xl bg-leaf-100 text-leaf-700 flex items-center justify-center text-lg">貳</span>
+                            <span>一分地空間配置規劃（總面積 293 坪）</span>
+                        </h3>
+                        <span class="text-sm text-leaf-700 font-bold bg-leaf-50 px-3 py-1 rounded-lg no-print">👆 點擊下方地圖區塊查看詳細規劃</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- 左側互動式平面配置圖 -->
+                        <div class="lg:col-span-7 bg-earth-50 p-4 sm:p-6 rounded-2xl border-2 border-earth-200">
+                            <div class="text-center text-sm font-bold text-earth-700 mb-3">【竹玲蕃茄園 一分地平面配置示意圖】</div>
+                            
+                            <!-- 互動網格配置圖 -->
+                            <div class="grid grid-cols-12 grid-rows-6 gap-3 h-80 sm:h-96">
+                                <!-- A區：主栽培區 (佔 60% = 約 176 坪) -->
+                                <button type="button" onclick="selectZone('A')" id="zone-btn-A" class="zone-btn col-span-8 row-span-5 bg-tomato-100 hover:bg-tomato-200 border-2 border-tomato-500 rounded-2xl p-4 flex flex-col justify-between text-left transition-all shadow-sm ring-4 ring-tomato-500/30">
+                                    <div class="flex justify-between items-start w-full">
+                                        <span class="bg-tomato-600 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg">A 區（主栽培區）</span>
+                                        <span class="text-tomato-800 font-bold text-sm">176 坪 (60%)</span>
+                                    </div>
+                                    <div class="my-auto text-center">
+                                        <div class="text-2xl sm:text-3xl mb-1">🍅🎋🍅</div>
+                                        <div class="font-bold text-earth-900 text-base sm:text-lg">竹架高畦蕃茄栽培區</div>
+                                        <div class="text-xs sm:text-sm text-earth-700">南北向 12 畦・滴灌系統</div>
+                                    </div>
+                                    <div class="text-xs text-tomato-700 font-medium">點擊檢視細節 →</div>
+                                </button>
+
+                                <!-- B區：育苗與堆肥區 (佔 15% = 約 44 坪) -->
+                                <button type="button" onclick="selectZone('B')" id="zone-btn-B" class="zone-btn col-span-4 row-span-3 bg-leaf-100 hover:bg-leaf-200 border-2 border-leaf-500 rounded-2xl p-3 flex flex-col justify-between text-left transition-all">
+                                    <div class="flex flex-col">
+                                        <span class="bg-leaf-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-md w-fit">B 區</span>
+                                        <span class="font-bold text-earth-900 text-sm sm:text-base mt-1">育苗與有機堆肥區</span>
+                                    </div>
+                                    <div class="text-xs text-leaf-800 font-bold">44 坪 (15%)</div>
+                                </button>
+
+                                <!-- D區：農具休憩小屋與入口招牌 (佔 10% = 約 29 坪) -->
+                                <button type="button" onclick="selectZone('D')" id="zone-btn-D" class="zone-btn col-span-4 row-span-2 bg-amber-100 hover:bg-amber-200 border-2 border-amber-500 rounded-2xl p-3 flex flex-col justify-between text-left transition-all">
+                                    <div class="flex flex-col">
+                                        <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-md w-fit">D 區</span>
+                                        <span class="font-bold text-earth-900 text-sm sm:text-base mt-1">資材小屋與入口</span>
+                                    </div>
+                                    <div class="text-xs text-amber-800 font-bold">29 坪 (10%)</div>
+                                </button>
+
+                                <!-- C區：花草綠肥生態緩衝帶 (佔 15% = 約 44 坪) -->
+                                <button type="button" onclick="selectZone('C')" id="zone-btn-C" class="zone-btn col-span-12 row-span-1 bg-pink-100 hover:bg-pink-200 border-2 border-pink-400 rounded-xl px-4 py-2 flex items-center justify-between text-left transition-all">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-pink-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-md">C 區</span>
+                                        <span class="font-bold text-earth-900 text-sm sm:text-base">🌸 波斯菊景觀花帶與綠肥輪作緩衝區</span>
+                                    </div>
+                                    <span class="text-xs sm:text-sm text-pink-800 font-bold">44 坪 (15%)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 右側區塊詳細說明面板 -->
+                        <div class="lg:col-span-5 bg-earth-50 p-6 rounded-2xl border border-earth-200 min-h-[320px] flex flex-col justify-between">
+                            <div id="zone-detail-content">
+                                <div class="inline-block bg-tomato-600 text-white text-sm font-bold px-3 py-1 rounded-lg mb-3">
+                                    A 區（主栽培區）• 176 坪（佔比 60%）
+                                </div>
+                                <h4 class="font-serif text-2xl font-bold text-earth-900 mb-3">竹架高畦蕃茄主栽培區</h4>
+                                <p class="text-earth-700 mb-4">
+                                    採用南北向作畦，確保每一排蕃茄都能獲得最均勻的日照與通風。搭設人字型堅固桂竹架，方便藤蔓攀爬與採收。
+                                </p>
+                                <ul class="space-y-2 text-earth-800 text-base">
+                                    <li class="flex items-start space-x-2">
+                                        <span class="text-tomato-600 font-bold">✓</span>
+                                        <span><strong>種植規模：</strong>規劃 12 畦，每畦種植約 35 株，全區約 420 株蕃茄。</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <span class="text-tomato-600 font-bold">✓</span>
+                                        <span><strong>灌溉配置：</strong>鋪設黑色銀面抑草蓆與PE滴灌水帶，定時定量給水省力又防病害。</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <span class="text-tomato-600 font-bold">✓</span>
+                                        <span><strong>作業走道：</strong>畦溝寬度保留 80 公分，方便推車進出與長輩蹲坐照料。</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- 快速切換按鈕 -->
+                            <div class="mt-6 pt-4 border-t border-earth-200 flex flex-wrap gap-2 no-print">
+                                <button onclick="selectZone('A')" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-tomato-100 text-tomato-800 hover:bg-tomato-200">A區 主栽培</button>
+                                <button onclick="selectZone('B')" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-leaf-100 text-leaf-800 hover:bg-leaf-200">B區 育苗堆肥</button>
+                                <button onclick="selectZone('C')" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-pink-100 text-pink-800 hover:bg-pink-200">C區 波斯菊帶</button>
+                                <button onclick="selectZone('D')" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">D區 休憩小屋</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 參、年度栽培期程規劃 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-earth-200">
+                    <h3 class="font-serif text-2xl font-bold text-earth-900 flex items-center space-x-3 mb-6">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">參</span>
+                        <span>栽培期程規劃（四階段執行時程表）</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- 第一階段 -->
+                        <div class="bg-earth-50 rounded-2xl p-5 border-t-4 border-earth-700">
+                            <div class="text-xs font-bold text-earth-600 uppercase">第一階段 • 第 1 個月</div>
+                            <h4 class="font-bold text-xl text-earth-900 mt-1 mb-3">整地作畦與搭竹架</h4>
+                            <ul class="text-sm text-earth-700 space-y-2">
+                                <li>• 土壤翻耕日曬消毒</li>
+                                <li>• 施入腐熟有機質基肥</li>
+                                <li>• 構築高畦與鋪設滴灌管</li>
+                                <li>• 搭設桂竹支架與「竹玲蕃茄園」木牌</li>
+                            </ul>
+                        </div>
+
+                        <!-- 第二階段 -->
+                        <div class="bg-leaf-50 rounded-2xl p-5 border-t-4 border-leaf-600">
+                            <div class="text-xs font-bold text-leaf-700 uppercase">第二階段 • 第 2 個月</div>
+                            <h4 class="font-bold text-xl text-earth-900 mt-1 mb-3">健康健苗與田間定植</h4>
+                            <ul class="text-sm text-earth-700 space-y-2">
+                                <li>• 挑選抗病力強的嫁接健苗</li>
+                                <li>• 傍晚涼爽時進行定植與澆透定根水</li>
+                                <li>• 園區邊界播種波斯菊花籽</li>
+                                <li>• 懸掛黃色黏蟲紙物理監測</li>
+                            </ul>
+                        </div>
+
+                        <!-- 第三階段 -->
+                        <div class="bg-amber-50 rounded-2xl p-5 border-t-4 border-amber-500">
+                            <div class="text-xs font-bold text-amber-700 uppercase">第三階段 • 第 3~4 個月</div>
+                            <h4 class="font-bold text-xl text-earth-900 mt-1 mb-3">整枝引蔓與開花疏果</h4>
+                            <ul class="text-sm text-earth-700 space-y-2">
+                                <li>• 單幹或雙幹整枝，摘除多餘側芽</li>
+                                <li>• 隨植株長高以麻繩八字結綁縛竹架</li>
+                                <li>• 開花期補充天然磷鉀肥與鈣鎂肥</li>
+                                <li>• 適度疏果確保每顆果實飽滿甜美</li>
+                            </ul>
+                        </div>
+
+                        <!-- 第四階段 -->
+                        <div class="bg-tomato-50 rounded-2xl p-5 border-t-4 border-tomato-600">
+                            <div class="text-xs font-bold text-tomato-700 uppercase">第四階段 • 第 5~6 個月</div>
+                            <h4 class="font-bold text-xl text-earth-900 mt-1 mb-3">紅熟採收與土壤休養</h4>
+                            <ul class="text-sm text-earth-700 space-y-2">
+                                <li>• 清晨露水乾後分批採收完熟紅果</li>
+                                <li>• 舉辦親友田園採果同樂會</li>
+                                <li>• 採收末期清理藤蔓製成堆肥</li>
+                                <li>• 播種田菁或太陽麻綠肥讓土地休養</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 肆、預算與資材概算表 (支援即時勾選與數量微調試算) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-earth-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <h3 class="font-serif text-2xl font-bold text-earth-900 flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-xl bg-tomato-100 text-tomato-700 flex items-center justify-center text-lg">肆</span>
+                            <span>一分地開園預算與資材概算表</span>
+                        </h3>
+                        <span class="text-sm text-earth-600 no-print">💡 可勾選項目或修改單價，系統將自動試算總預算</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-earth-100 text-earth-900 border-b-2 border-earth-300 text-sm sm:text-base">
+                                    <th class="p-3 sm:p-4 rounded-tl-xl w-14 text-center no-print">納入</th>
+                                    <th class="p-3 sm:p-4">資材與工程項目</th>
+                                    <th class="p-3 sm:p-4">規格說明</th>
+                                    <th class="p-3 sm:p-4 text-right">預估金額 (新台幣)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="budget-table-body" class="divide-y divide-earth-200 text-sm sm:text-base">
+                                <!-- 由 JavaScript 動態渲染並支援即時試算 -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-tomato-50 font-bold text-earth-900 border-t-2 border-tomato-300">
+                                    <td class="p-4 no-print"></td>
+                                    <td colspan="2" class="p-4 text-lg">預估開園總經費合計</td>
+                                    <td class="p-4 text-right text-2xl text-tomato-700" id="total-budget-display">NT$ 58,500</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 伍、預期效益與風險管理 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-earth-200">
+                    <h3 class="font-serif text-2xl font-bold text-earth-900 flex items-center space-x-3 mb-6">
+                        <span class="w-9 h-9 rounded-xl bg-leaf-100 text-leaf-700 flex items-center justify-center text-lg">伍</span>
+                        <span>預期效益與田間風險管理對策</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-leaf-50/70 p-6 rounded-2xl border border-leaf-200">
+                            <h4 class="font-bold text-xl text-leaf-800 mb-3">🌿 預期量化與質化效益</h4>
+                            <ul class="space-y-2.5 text-earth-800">
+                                <li>• <strong>預估總產量：</strong>420 株蕃茄每季約可採收 <strong>1,200 ~ 1,500 台斤</strong> 鮮果。</li>
+                                <li>• <strong>健康效益：</strong>每週至少 15 小時戶外日照與適度肌力活動，促進銀髮身心健康。</li>
+                                <li>• <strong>社交連結：</strong>成為退休同好、AI課程同學與家人假日踏青交流的溫馨基地。</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50/70 p-6 rounded-2xl border border-amber-200">
+                            <h4 class="font-bold text-xl text-amber-900 mb-3">🛡️ 風險管理與自然防治對策</h4>
+                            <ul class="space-y-2.5 text-earth-800">
+                                <li>• <strong>病蟲害防治：</strong>採用蘇力菌、苦楝油與窄域油進行物理/生物防治，並透過波斯菊吸引瓢蟲等天敵。</li>
+                                <li>• <strong>颱風與強風防護：</strong>竹架採交叉人字型深插土中 40 公分，並於迎風面加拉防風網與斜撐加固。</li>
+                                <li>• <strong>裂果預防：</strong>利用滴灌維持土壤濕度穩定，避免大雨前後水分劇烈變化造成果實裂開。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 田園栽培日誌與品種介紹 -->
+    <section id="journal" class="py-16 md:py-20 bg-white border-t border-earth-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-leaf-700 font-bold tracking-wider uppercase text-sm">VARIETIES & GARDEN JOURNAL</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-earth-900 mt-2">園區精選品種與栽培日誌</h2>
+                <div class="w-16 h-1.5 bg-leaf-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 三大蕃茄品種介紹 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-earth-50 rounded-3xl p-6 border border-earth-200 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-4xl">🍒</span>
+                        <span class="bg-tomato-100 text-tomato-700 text-xs font-bold px-3 py-1 rounded-full">人氣首選</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-earth-900 mb-2">玉女小蕃茄</h3>
+                    <p class="text-earth-700 text-base mb-4">果皮極薄、甜度高達 10 度以上，咬下瞬間爆汁清甜，是孫子與親友來訪時最搶手的點心。</p>
+                    <div class="text-sm text-leaf-700 font-bold">採收期：定植後約 65 天</div>
+                </div>
+
+                <div class="bg-earth-50 rounded-3xl p-6 border border-earth-200 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-4xl">🍅</span>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">料理良伴</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-earth-900 mb-2">大紅牛蕃茄</h3>
+                    <p class="text-earth-700 text-base mb-4">果肉厚實飽滿、酸甜比例完美，富含茄紅素。最適合做蕃茄炒蛋、燉牛肉或熬煮天然茄汁。</p>
+                    <div class="text-sm text-leaf-700 font-bold">採收期：定植後約 75 天</div>
+                </div>
+
+                <div class="bg-earth-50 rounded-3xl p-6 border border-earth-200 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-4xl">🫒</span>
+                        <span class="bg-leaf-100 text-leaf-800 text-xs font-bold px-3 py-1 rounded-full">古早風味</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-earth-900 mb-2">台灣黑柿蕃茄</h3>
+                    <p class="text-earth-700 text-base mb-4">綠肩紅底的懷舊經典品種，口感微酸帶甘、香氣濃郁。切片沾薑末醬油膏是最道地的台灣味。</p>
+                    <div class="text-sm text-leaf-700 font-bold">採收期：定植後約 70 天</div>
+                </div>
+            </div>
+
+            <!-- 園主栽培日誌互動區 -->
+            <div class="bg-earth-50 rounded-3xl p-6 sm:p-8 border border-earth-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-earth-900">📔 竹玲的每日田園小記</h3>
+                        <p class="text-earth-700 text-sm mt-1">記錄澆水、施肥、天氣與採收的小確幸（資料會自動保存在您的瀏覽器中）</p>
+                    </div>
+                </div>
+
+                <!-- 新增日誌表單 -->
+                <form id="journal-form" class="bg-white p-5 rounded-2xl border border-earth-200 mb-8 space-y-4 no-print">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-earth-800 mb-1">日期</label>
+                            <input type="date" id="note-date" required class="w-full px-4 py-2.5 rounded-xl border border-earth-300 bg-earth-50 focus:bg-white focus:outline-none focus:border-leaf-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-earth-800 mb-1">今日天氣與農務標籤</label>
+                            <select id="note-tag" class="w-full px-4 py-2.5 rounded-xl border border-earth-300 bg-earth-50 focus:bg-white focus:outline-none focus:border-leaf-600">
+                                <option value="☀️ 晴朗・日常澆水巡田">☀️ 晴朗・日常澆水巡田</option>
+                                <option value="✂️ 整枝綁架・修剪側芽">✂️ 整枝綁架・修剪側芽</option>
+                                <option value="🌱 施用有機追肥">🌱 施用有機追肥</option>
+                                <option value="🧺 豐收採果日">🧺 豐收採果日</option>
+                                <option value="🌸 波斯菊花開好心情">🌸 波斯菊花開好心情</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full py-2.5 px-6 bg-leaf-600 hover:bg-leaf-700 text-white font-bold rounded-xl shadow transition-colors">
+                                ➕ 新增一則田園筆記
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-earth-800 mb-1">園主心情與觀察記錄</label>
+                        <textarea id="note-content" rows="2" required placeholder="例如：今天早上巡田發現第一串玉女蕃茄開始轉紅了，木牌旁的波斯菊也開得很漂亮..." class="w-full px-4 py-2.5 rounded-xl border border-earth-300 bg-earth-50 focus:bg-white focus:outline-none focus:border-leaf-600"></textarea>
+                    </div>
+                </form>
+
+                <!-- 日誌列表 -->
+                <div id="journal-list" class="space-y-4">
+                    <!-- 由 JavaScript 載入預設與新增的日誌 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5 小工具專區：外匯換算簡易計算機 -->
+    <section id="tools-section" class="py-16 md:py-20 bg-gradient-to-b from-earth-100/80 to-earth-50 border-t border-earth-200 no-print">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="inline-flex items-center space-x-2 bg-leaf-100 text-leaf-700 px-4 py-1.5 rounded-full text-sm font-bold border border-leaf-500/20 mb-3">
+                    <span>🧰 退休生活實用小幫手</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-earth-900">小工具：外匯換算簡易計算機</h2>
+                <p class="text-earth-700 mt-2">出國旅遊、買國外種子資材或看理財新聞時，隨時輕鬆換算各國匯率！</p>
+                <div class="w-16 h-1.5 bg-leaf-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 計算機主卡片 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-earth-200">
+                
+                <!-- 金額輸入與快速金額按鈕 -->
+                <div class="mb-8">
+                    <label for="fx-amount" class="block text-base sm:text-lg font-bold text-earth-900 mb-2">
+                        1. 請輸入要換算的金額：
+                    </label>
+                    <div class="relative">
+                        <input type="number" id="fx-amount" value="1000" min="0" step="any" placeholder="請輸入數字..."
+                            class="w-full text-2xl sm:text-3xl font-bold font-mono text-earth-900 bg-earth-50 border-2 border-earth-300 focus:border-leaf-600 focus:bg-white rounded-2xl px-5 py-4 focus:outline-none transition-colors">
+                        <button type="button" onclick="clearFxAmount()" class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-earth-600 hover:text-tomato-600 bg-earth-200/70 hover:bg-tomato-100 px-3 py-1.5 rounded-xl transition-colors">
+                            清除
+                        </button>
+                    </div>
+
+                    <!-- 常用快速金額按鈕 -->
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-bold text-earth-700 mr-1">快速帶入：</span>
+                        <button type="button" onclick="setFxAmount(100)" class="px-3.5 py-1.5 rounded-xl bg-earth-100 hover:bg-leaf-100 text-earth-800 hover:text-leaf-800 font-mono font-bold text-sm border border-earth-200 transition-colors">100</button>
+                        <button type="button" onclick="setFxAmount(500)" class="px-3.5 py-1.5 rounded-xl bg-earth-100 hover:bg-leaf-100 text-earth-800 hover:text-leaf-800 font-mono font-bold text-sm border border-earth-200 transition-colors">500</button>
+                        <button type="button" onclick="setFxAmount(1000)" class="px-3.5 py-1.5 rounded-xl bg-earth-100 hover:bg-leaf-100 text-earth-800 hover:text-leaf-800 font-mono font-bold text-sm border border-earth-200 transition-colors">1,000</button>
+                        <button type="button" onclick="setFxAmount(5000)" class="px-3.5 py-1.5 rounded-xl bg-earth-100 hover:bg-leaf-100 text-earth-800 hover:text-leaf-800 font-mono font-bold text-sm border border-earth-200 transition-colors">5,000</button>
+                        <button type="button" onclick="setFxAmount(10000)" class="px-3.5 py-1.5 rounded-xl bg-earth-100 hover:bg-leaf-100 text-earth-800 hover:text-leaf-800 font-mono font-bold text-sm border border-earth-200 transition-colors">10,000</button>
+                    </div>
+                </div>
+
+                <!-- 幣別選擇與一鍵互換 -->
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center mb-8">
+                    <!-- 來源幣別 -->
+                    <div class="md:col-span-5">
+                        <label for="fx-from" class="block text-base font-bold text-earth-900 mb-2">2. 持有幣別（從）：</label>
+                        <select id="fx-from" class="w-full text-lg font-bold text-earth-900 bg-earth-50 border-2 border-earth-300 focus:border-leaf-600 rounded-2xl px-4 py-3.5 focus:outline-none cursor-pointer">
+                            <!-- 由 JS 動態填入 -->
+                        </select>
+                    </div>
+
+                    <!-- 互換按鈕 -->
+                    <div class="md:col-span-1 flex justify-center md:pt-7">
+                        <button type="button" onclick="swapFxCurrencies()" title="互換幣別"
+                            class="w-12 h-12 rounded-2xl bg-tomato-50 hover:bg-tomato-600 text-tomato-600 hover:text-white border-2 border-tomato-200 hover:border-tomato-600 flex items-center justify-center text-xl font-bold shadow-sm transition-all active:scale-95">
+                            ⇅
+                        </button>
+                    </div>
+
+                    <!-- 目標幣別 -->
+                    <div class="md:col-span-5">
+                        <label for="fx-to" class="block text-base font-bold text-earth-900 mb-2">3. 兌換幣別（換成）：</label>
+                        <select id="fx-to" class="w-full text-lg font-bold text-earth-900 bg-earth-50 border-2 border-earth-300 focus:border-leaf-600 rounded-2xl px-4 py-3.5 focus:outline-none cursor-pointer">
+                            <!-- 由 JS 動態填入 -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 換算結果大字體顯示卡片 -->
+                <div class="bg-gradient-to-r from-leaf-50 to-earth-50 rounded-2xl p-6 sm:p-8 border-2 border-leaf-500/30 text-center mb-6">
+                    <div id="fx-summary-label" class="text-base sm:text-lg font-medium text-earth-700 mb-2">
+                        1,000 新台幣 (TWD) 約可兌換為
+                    </div>
+                    <div class="flex flex-wrap items-baseline justify-center gap-2 my-2">
+                        <span id="fx-result-value" class="font-mono text-4xl sm:text-5xl font-bold text-tomato-600 tracking-tight break-all">
+                            4,651.16
+                        </span>
+                        <span id="fx-result-currency" class="text-xl sm:text-2xl font-bold text-leaf-800">
+                            日圓 (JPY)
+                        </span>
+                    </div>
+                    <div id="fx-rate-info" class="text-sm text-earth-600 mt-3 font-medium">
+                        目前計算匯率：1 TWD = 4.6512 JPY（1 JPY = 0.2150 TWD）
+                    </div>
+                </div>
+
+                <!-- 自訂匯率微調折疊/面板 -->
+                <div class="bg-earth-50 rounded-2xl p-4 sm:p-5 border border-earth-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex-1 w-full">
+                        <label for="fx-custom-rate" class="block text-sm font-bold text-earth-800 mb-1">
+                            ✏️ 銀行牌告匯率微調（1 <span id="fx-rate-base-code">TWD</span> = ? <span id="fx-rate-target-code">JPY</span>）：
+                        </label>
+                        <div class="flex items-center space-x-2">
+                            <input type="number" id="fx-custom-rate" step="0.0001" min="0.000001"
+                                class="w-40 sm:w-48 px-3.5 py-2 rounded-xl border border-earth-300 bg-white font-mono font-bold text-earth-900 focus:outline-none focus:border-leaf-600">
+                            <span class="text-xs text-earth-600">可直接輸入今日銀行實際匯率</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetDefaultFxRate()" class="px-4 py-2.5 bg-white hover:bg-earth-200 text-earth-800 font-bold text-sm rounded-xl border border-earth-300 transition-colors shrink-0">
+                        ↺ 重設參考匯率
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.8 小遊戲專區：蕃茄園方塊消除樂 (8x8 木質田園方塊益智遊戲) -->
+    <section id="game-section" class="py-16 md:py-24 bg-gradient-to-b from-earth-50 via-amber-50/40 to-earth-100 border-t border-earth-200 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 標題區 -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="inline-flex items-center space-x-2 bg-amber-100 text-amber-900 px-4 py-1.5 rounded-full text-sm font-bold border border-amber-300 mb-3">
+                    <span>🎮 動動腦・舒壓好時光</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-earth-900">小遊戲：蕃茄園方塊消除樂</h2>
+                <p class="text-earth-700 mt-2 text-base sm:text-lg">
+                    點選下方的「田園方塊積木」，再點擊木頭棋盤放入格子；只要排滿<strong>一整橫排</strong>或<strong>一整直行</strong>就能採收消除得分！
+                </p>
+                <div class="w-16 h-1.5 bg-tomato-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 遊戲主舞台卡片 -->
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-earth-200">
+                
+                <!-- 頂部分數與操作控制列 -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-earth-200">
+                    <!-- 分數看板 -->
+                    <div class="flex items-center gap-3 sm:gap-5">
+                        <div class="bg-tomato-50 border-2 border-tomato-200 px-5 py-2.5 rounded-2xl text-center min-w-[115px]">
+                            <div class="text-xs sm:text-sm font-bold text-tomato-700">目前採收分數</div>
+                            <div id="game-score" class="font-mono text-2xl sm:text-3xl font-bold text-tomato-600 mt-0.5">0</div>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-200 px-5 py-2.5 rounded-2xl text-center min-w-[115px]">
+                            <div class="text-xs sm:text-sm font-bold text-amber-800">🏆 最高紀錄</div>
+                            <div id="game-best-score" class="font-mono text-2xl sm:text-3xl font-bold text-amber-700 mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <!-- 控制按鈕 -->
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" id="game-undo-btn" onclick="undoGameMove()" disabled
+                            class="px-4 py-3 rounded-2xl bg-earth-100 hover:bg-earth-200 disabled:opacity-40 disabled:cursor-not-allowed text-earth-800 font-bold text-sm sm:text-base border border-earth-300 transition-all flex items-center space-x-1.5">
+                            <span>↩️ 悔一步</span>
+                        </button>
+                        <button type="button" onclick="startNewBlockGame()"
+                            class="px-5 py-3 rounded-2xl bg-leaf-600 hover:bg-leaf-700 text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center space-x-1.5">
+                            <span>🔄 重新開始</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 遊戲主要互動區：左側 8x8 木頭棋盤 + 右側/下方 3 個待選方塊 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- 8x8 木質田園棋盤 -->
+                    <div class="lg:col-span-7 flex flex-col items-center">
+                        <div class="relative bg-earth-800 p-3 sm:p-4 rounded-3xl shadow-inner border-4 border-earth-700 w-full max-w-[440px]">
+                            <!-- 8x8 網格容器 -->
+                            <div id="block-board" class="grid grid-cols-8 gap-1.5 sm:gap-2 aspect-square w-full select-none" onmouseleave="clearBoardPreview()">
+                                <!-- 由 JavaScript 動態產生 64 格 -->
+                            </div>
+
+                            <!-- 遊戲結束覆蓋層 (當三個方塊都放不下時顯示) -->
+                            <div id="game-over-overlay" class="hidden absolute inset-0 bg-earth-900/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center text-white z-10">
+                                <div class="text-5xl mb-3">🧺🍅</div>
+                                <h3 class="font-serif text-3xl font-bold text-amber-300 mb-2">本局滿載而歸！</h3>
+                                <p class="text-earth-100 text-base mb-4">棋盤已經沒有空間放下剩餘的方塊囉</p>
+                                <div class="bg-white/15 px-6 py-3 rounded-2xl mb-6">
+                                    <span class="text-sm text-earth-200 block">本局最終得分</span>
+                                    <span id="game-final-score" class="font-mono text-4xl font-bold text-white">0</span>
+                                </div>
+                                <button type="button" onclick="startNewBlockGame()" class="px-8 py-3.5 bg-tomato-600 hover:bg-tomato-500 text-white font-bold text-lg rounded-2xl shadow-lg transition-transform active:scale-95">
+                                    🌱 再玩一局
+                                </button>
+                            </div>
+                        </div>
+                        <div id="game-status-hint" class="mt-3 text-sm sm:text-base font-bold text-leaf-700 text-center">
+                            👆 請先點選一個下方的田園積木，再點擊上方棋盤放置
+                        </div>
+                    </div>
+
+                    <!-- 待選方塊盤 (3 個田園積木選項) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-earth-50 p-5 sm:p-6 rounded-3xl border-2 border-earth-200">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-serif text-xl font-bold text-earth-900">待放置的田園積木</h3>
+                                <span class="text-xs font-bold bg-earth-200 text-earth-800 px-2.5 py-1 rounded-lg">點擊選取</span>
+                            </div>
+
+                            <!-- 3 個積木卡片槽 -->
+                            <div id="piece-tray" class="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
+                                <!-- 由 JavaScript 動態產生 3 個待選方塊 -->
+                            </div>
+                        </div>
+
+                        <!-- 溫馨玩法小提示 -->
+                        <div class="mt-6 pt-4 border-t border-earth-200 text-sm text-earth-700 space-y-1.5">
+                            <div class="font-bold text-earth-900">💡 輕鬆高分秘訣：</div>
+                            <p>• <strong>點擊兩步法（最順手）</strong>：先點一下積木選取（會有綠色外框），再點棋盤上的位置就能穩穩放下！</p>
+                            <p>• <strong>連消加分</strong>：同時湊滿 2 排或 3 排一起消除，分數會加倍大躍進喔！</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 聯絡與分享 + 頁尾 -->
+    <footer id="contact" class="bg-earth-900 text-earth-100 pt-14 pb-10 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pb-10 border-b border-earth-700">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🍅</span>
+                        <span class="font-serif text-2xl font-bold text-white">竹玲蕃茄園</span>
+                    </div>
+                    <p class="text-earth-300 max-w-md leading-relaxed">
+                        一分地的耕耘，十分的快樂。歡迎喜歡園藝、自然農法的朋友交流種植心得，或是分享這份一分地計畫書給同樣懷抱田園夢的退休夥伴！
+                    </p>
+                </div>
+
+                <div class="space-y-4 md:text-right flex flex-col md:items-end justify-center">
+                    <h3 class="font-serif text-xl font-bold text-white">分享「竹玲蕃茄園」給親友</h3>
+                    <p class="text-sm text-earth-300">點擊下方按鈕複製網頁連結，傳送到 LINE 群組與大家一起分享</p>
+                    <button onclick="copyPageLink()" class="px-6 py-3 bg-tomato-600 hover:bg-tomato-500 text-white font-bold rounded-2xl shadow-lg transition-all inline-flex items-center space-x-2">
+                        <span>🔗 複製網頁連結分享</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-earth-300 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>© 2026 竹玲蕃茄園 All Rights Reserved. 願每一顆種子都能在陽光下自在開花結果。</p>
+                <p class="text-earth-300/80">AI 課程田園網頁專題實作</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 互動功能 JavaScript -->
+    <script>
+        // 顯示溫馨提示框 (取代 alert)
+        function showToast(msg) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+
+        // 1. 手機版導覽選單切換
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. 首頁主視覺照片上傳替換功能
+        const photoUpload = document.getElementById('photo-upload');
+        const heroPhoto = document.getElementById('hero-garden-photo');
+        const heroSvg = document.getElementById('hero-garden-svg');
+        const resetPhotoBtn = document.getElementById('reset-photo-btn');
+
+        photoUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    heroPhoto.src = event.target.result;
+                    heroPhoto.classList.remove('hidden');
+                    heroSvg.classList.add('hidden');
+                    resetPhotoBtn.classList.remove('hidden');
+                    showToast('已成功更新「竹玲蕃茄園」首頁照片！');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        resetPhotoBtn.addEventListener('click', function() {
+            heroPhoto.src = '';
+            heroPhoto.classList.add('hidden');
+            heroSvg.classList.remove('hidden');
+            resetPhotoBtn.classList.add('hidden');
+            photoUpload.value = '';
+            showToast('已恢復為預設主視覺圖');
+        });
+
+        // 2.5 關於園主：園主竹玲形象照片上傳替換功能
+        const ownerPhotoUpload = document.getElementById('owner-photo-upload');
+        const ownerPhoto = document.getElementById('owner-garden-photo');
+        const ownerSvg = document.getElementById('owner-garden-svg');
+        const resetOwnerPhotoBtn = document.getElementById('reset-owner-photo-btn');
+
+        ownerPhotoUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    ownerPhoto.src = event.target.result;
+                    ownerPhoto.classList.remove('hidden');
+                    ownerSvg.classList.add('hidden');
+                    resetOwnerPhotoBtn.classList.remove('hidden');
+                    showToast('已成功更新「園主 竹玲」形象照片！');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        resetOwnerPhotoBtn.addEventListener('click', function() {
+            ownerPhoto.src = '';
+            ownerPhoto.classList.add('hidden');
+            ownerSvg.classList.remove('hidden');
+            resetOwnerPhotoBtn.classList.add('hidden');
+            ownerPhotoUpload.value = '';
+            showToast('已恢復為預設園主形象圖');
+        });
+
+        // 3. 計畫執行書：一分地空間配置互動切換
+        const zoneData = {
+            'A': {
+                badge: 'A 區（主栽培區）• 176 坪（佔比 60%）',
+                badgeClass: 'bg-tomato-600 text-white',
+                title: '竹架高畦蕃茄主栽培區',
+                desc: '採用南北向作畦，確保每一排蕃茄都能獲得最均勻的日照與通風。搭設人字型堅固桂竹架，方便藤蔓攀爬與採收。',
+                points: [
+                    '<strong>種植規模：</strong>規劃 12 畦，每畦種植約 35 株，全區約 420 株蕃茄。',
+                    '<strong>灌溉配置：</strong>鋪設黑色銀面抑草蓆與PE滴灌水帶，定時定量給水省力又防病害。',
+                    '<strong>作業走道：</strong>畦溝寬度保留 80 公分，方便推車進出與長輩蹲坐照料。'
+                ],
+                checkColor: 'text-tomato-600'
+            },
+            'B': {
+                badge: 'B 區（育苗與堆肥區）• 44 坪（佔比 15%）',
+                badgeClass: 'bg-leaf-600 text-white',
+                title: '穴盤育苗架與有機堆肥發酵區',
+                desc: '自給自足的資材循環中心，利用園區修剪下的枝葉與果皮製作腐熟堆肥，減少外購肥料成本。',
+                points: [
+                    '<strong>高架育苗床：</strong>離地 80 公分網室育苗架，避免彎腰並防止蝸牛與蟲害啃食幼苗。',
+                    '<strong>三槽式堆肥箱：</strong>分階段翻堆發酵落葉、豆粕與米糠，產出富含益生菌的黑金有機土。',
+                    '<strong>液肥桶區：</strong>發酵天然海藻精與甲殼素液肥，提升蕃茄抗病力與甜度。'
+                ],
+                checkColor: 'text-leaf-600'
+            },
+            'C': {
+                badge: 'C 區（生態緩衝帶）• 44 坪（佔比 15%）',
+                badgeClass: 'bg-pink-600 text-white',
+                title: '波斯菊景觀花帶與綠肥輪作緩衝區',
+                desc: '環繞於園區入口與外圍田埂，兼具美化環境、阻隔鄰田飄散農藥與吸引授粉昆蟲的多重功能。',
+                points: [
+                    '<strong>蜜源植物帶：</strong>沿小徑種植粉紫與白色波斯菊、萬壽菊，吸引蜜蜂自然授粉並驅避線蟲。',
+                    '<strong>季節綠肥輪作：</strong>保留部分區塊輪流種植田菁與魯冰花，翻入土中增加土壤有機質。',
+                    '<strong>田園拍照打卡點：</strong>搭配「竹玲蕃茄園」手作木牌，成為親友來訪最美的留影角落。'
+                ],
+                checkColor: 'text-pink-600'
+            },
+            'D': {
+                badge: 'D 區（農具休憩小屋）• 29 坪（佔比 10%）',
+                badgeClass: 'bg-amber-600 text-white',
+                title: '資材收納小屋與遮蔭休憩涼亭',
+                desc: '專為退休慢活設計的舒適休息站，農忙流汗後可以在此泡茶乘涼、清洗剛採收的蕃茄。',
+                points: [
+                    '<strong>農具資材間：</strong>整齊收納修枝剪、麻繩、鋤頭、採收籃與小型中耕機。',
+                    '<strong>洗選與品嚐區：</strong>設置不鏽鋼流理台與原木長桌，現採鮮果清洗後即可與親友品嚐。',
+                    '<strong>雨水回收桶：</strong>屋簷設置集水槽與 2 噸儲水桶，充分利用天然雨水澆灌花草。'
+                ],
+                checkColor: 'text-amber-600'
+            }
+        };
+
+        function selectZone(zoneKey) {
+            const data = zoneData[zoneKey];
+            if (!data) return;
+
+            // 更新按鈕選中視覺框線
+            document.querySelectorAll('.zone-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-tomato-500/40', 'ring-leaf-500/40', 'ring-pink-500/40', 'ring-amber-500/40', 'scale-[1.01]');
+            });
+            const activeBtn = document.getElementById('zone-btn-' + zoneKey);
+            if (activeBtn) {
+                activeBtn.classList.add('ring-4', 'ring-earth-700/30', 'scale-[1.01]');
+            }
+
+            // 更新右側說明面板
+            const container = document.getElementById('zone-detail-content');
+            container.innerHTML = `
+                <div class="inline-block ${data.badgeClass} text-sm font-bold px-3 py-1 rounded-lg mb-3">
+                    ${data.badge}
+                </div>
+                <h4 class="font-serif text-2xl font-bold text-earth-900 mb-3">${data.title}</h4>
+                <p class="text-earth-700 mb-4">${data.desc}</p>
+                <ul class="space-y-2.5 text-earth-800 text-base">
+                    ${data.points.map(pt => `
+                        <li class="flex items-start space-x-2">
+                            <span class="${data.checkColor} font-bold">✓</span>
+                            <span>${pt}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        // 4. 預算與資材概算表動態試算
+        const budgetItems = [
+            { id: 1, checked: true, name: '整地翻耕與作畦工程', spec: '一分地機械翻土、開溝作高畦 12 排', cost: 8000 },
+            { id: 2, checked: true, name: '桂竹支架與綁縛資材', spec: '約 350 支桂竹、黃麻繩、防風斜撐木樁', cost: 12500 },
+            { id: 3, checked: true, name: '自動化滴灌與抑草蓆', spec: 'PE 滴灌水帶、定時電磁閥、銀黑雙面抑草蓆', cost: 11000 },
+            { id: 4, checked: true, name: '有機質基肥與土壤改良', spec: '腐熟有機肥 40 包、苦土石灰、益生菌', cost: 9500 },
+            { id: 5, checked: true, name: '精選蕃茄嫁接健苗與花籽', spec: '玉女/牛蕃茄/黑柿共 450 株 + 波斯菊花籽', cost: 7500 },
+            { id: 6, checked: true, name: '農具、採收籃與園區木牌', spec: '修枝剪、採收籃、手作「竹玲蕃茄園」木牌與休憩桌椅', cost: 10000 }
+        ];
+
+        function renderBudgetTable() {
+            const tbody = document.getElementById('budget-table-body');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            budgetItems.forEach((item, index) => {
+                if (item.checked) {
+                    total += Number(item.cost) || 0;
+                }
+                const tr = document.createElement('tr');
+                tr.className = item.checked ? 'hover:bg-earth-50 transition-colors' : 'opacity-50 bg-gray-50';
+                tr.innerHTML = `
+                    <td class="p-3 sm:p-4 text-center no-print">
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleBudgetItem(${index})" class="w-5 h-5 accent-tomato-600 rounded cursor-pointer">
+                    </td>
+                    <td class="p-3 sm:p-4 font-bold text-earth-900">${item.name}</td>
+                    <td class="p-3 sm:p-4 text-earth-700">${item.spec}</td>
+                    <td class="p-3 sm:p-4 text-right font-mono font-bold text-earth-900">
+                        <div class="inline-flex items-center justify-end">
+                            <span class="mr-1 text-earth-500 text-sm">NT$</span>
+                            <input type="number" step="500" min="0" value="${item.cost}" onchange="updateBudgetCost(${index}, this.value)" class="w-24 sm:w-28 text-right px-2 py-1 rounded-lg border border-earth-300 bg-white focus:outline-none focus:border-tomato-500">
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('total-budget-display').textContent = 'NT$ ' + total.toLocaleString();
+        }
+
+        function toggleBudgetItem(index) {
+            budgetItems[index].checked = !budgetItems[index].checked;
+            renderBudgetTable();
+        }
+
+        function updateBudgetCost(index, newCost) {
+            budgetItems[index].cost = Math.max(0, parseInt(newCost) || 0);
+            renderBudgetTable();
+        }
+
+        // 5. 園主栽培日誌 (LocalStorage 儲存)
+        const defaultNotes = [
+            {
+                id: 1,
+                date: '2026-12-05',
+                tag: '🧺 豐收採果日',
+                content: '陽光正好，竹架上的蕃茄一串串轉紅得像紅寶石一樣！入口木牌旁的粉紫色波斯菊也盛開了，還把園區照片帶去 AI 課跟同學們分享，大家都誇讚很漂亮！'
+            },
+            {
+                id: 2,
+                date: '2026-11-28',
+                tag: '✂️ 整枝綁架・修剪側芽',
+                content: '清晨六點半到園子裡，趁著微風幫長高的牛蕃茄苗綁上八字結固定在竹架上，順便摘除多餘的側芽，讓養分集中送到果實裡。'
+            }
+        ];
+
+        function loadNotes() {
+            const saved = localStorage.getItem('zhuling_tomato_notes');
+            return saved ? JSON.parse(saved) : defaultNotes;
+        }
+
+        function saveNotes(notes) {
+            localStorage.setItem('zhuling_tomato_notes', JSON.stringify(notes));
+        }
+
+        function renderNotes() {
+            const notes = loadNotes();
+            const list = document.getElementById('journal-list');
+            list.innerHTML = notes.map(note => `
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-earth-200 shadow-sm flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-sm font-bold text-earth-600 bg-earth-100 px-3 py-1 rounded-lg">${note.date}</span>
+                            <span class="text-sm font-bold text-leaf-700 bg-leaf-50 px-3 py-1 rounded-lg border border-leaf-200">${note.tag}</span>
+                        </div>
+                        <p class="text-earth-900 text-base sm:text-lg leading-relaxed pt-1">${note.content}</p>
+                    </div>
+                    <button onclick="deleteNote(${note.id})" class="self-end sm:self-start text-xs text-earth-400 hover:text-tomato-600 px-2 py-1 rounded no-print" title="刪除這則筆記">刪除</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('journal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dateInput = document.getElementById('note-date').value;
+            const tagInput = document.getElementById('note-tag').value;
+            const contentInput = document.getElementById('note-content').value.trim();
+
+            if (!contentInput) return;
+
+            const notes = loadNotes();
+            notes.unshift({
+                id: Date.now(),
+                date: dateInput || new Date().toISOString().split('T')[0],
+                tag: tagInput,
+                content: contentInput
+            });
+            saveNotes(notes);
+            renderNotes();
+            document.getElementById('note-content').value = '';
+            showToast('已新增一則田園日誌！');
+        });
+
+        function deleteNote(id) {
+            const notes = loadNotes().filter(n => n.id !== id);
+            saveNotes(notes);
+            renderNotes();
+            showToast('已刪除該則筆記');
+        }
+
+        // 6. 複製網頁連結分享 (相容 iFrame 環境)
+        function copyPageLink() {
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = window.location.href;
+            dummy.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製「竹玲蕃茄園」網址！快貼上分享給親友吧');
+            } catch (err) {
+                showToast('請複製瀏覽器上方網址列分享給親友');
+            }
+            document.body.removeChild(dummy);
+        }
+
+        // 7. 外匯換算簡易計算機邏輯
+        // 基準匯率表：1 單位該幣別約等於多少新台幣 (TWD)
+        const currencyList = [
+            { code: 'TWD', flag: '🇹🇼', name: '新台幣', rateToTwd: 1.0000 },
+            { code: 'JPY', flag: '🇯🇵', name: '日圓', rateToTwd: 0.2150 },
+            { code: 'USD', flag: '🇺🇸', name: '美元', rateToTwd: 32.5000 },
+            { code: 'EUR', flag: '🇪🇺', name: '歐元', rateToTwd: 34.8000 },
+            { code: 'CNY', flag: '🇨🇳', name: '人民幣', rateToTwd: 4.4800 },
+            { code: 'KRW', flag: '🇰🇷', name: '韓元', rateToTwd: 0.0235 },
+            { code: 'HKD', flag: '🇭🇰', name: '港幣', rateToTwd: 4.1800 },
+            { code: 'GBP', flag: '🇬🇧', name: '英鎊', rateToTwd: 41.2000 }
+        ];
+
+        let isCustomRateActive = false;
+
+        function initFxCalculator() {
+            const fromSelect = document.getElementById('fx-from');
+            const toSelect = document.getElementById('fx-to');
+
+            currencyList.forEach(c => {
+                const optionText = `${c.flag} ${c.name} (${c.code})`;
+                fromSelect.add(new Option(optionText, c.code));
+                toSelect.add(new Option(optionText, c.code));
+            });
+
+            // 預設設定：新台幣 (TWD) 換 日圓 (JPY)
+            fromSelect.value = 'TWD';
+            toSelect.value = 'JPY';
+
+            // 綁定事件
+            document.getElementById('fx-amount').addEventListener('input', () => calculateFx(false));
+            fromSelect.addEventListener('change', () => {
+                isCustomRateActive = false;
+                calculateFx(true);
+            });
+            toSelect.addEventListener('change', () => {
+                isCustomRateActive = false;
+                calculateFx(true);
+            });
+            document.getElementById('fx-custom-rate').addEventListener('input', () => {
+                isCustomRateActive = true;
+                calculateFx(false);
+            });
+
+            calculateFx(true);
+        }
+
+        function getDefaultCrossRate(fromCode, toCode) {
+            const fromCurr = currencyList.find(c => c.code === fromCode);
+            const toCurr = currencyList.find(c => c.code === toCode);
+            if (!fromCurr || !toCurr) return 1;
+            return fromCurr.rateToTwd / toCurr.rateToTwd;
+        }
+
+        function calculateFx(resetRateInput) {
+            const amount = parseFloat(document.getElementById('fx-amount').value) || 0;
+            const fromCode = document.getElementById('fx-from').value;
+            const toCode = document.getElementById('fx-to').value;
+            const customRateInput = document.getElementById('fx-custom-rate');
+
+            const fromCurr = currencyList.find(c => c.code === fromCode);
+            const toCurr = currencyList.find(c => c.code === toCode);
+
+            let rate;
+            if (resetRateInput || !isCustomRateActive) {
+                rate = getDefaultCrossRate(fromCode, toCode);
+                // 顯示合適的小數位數
+                customRateInput.value = rate >= 10 ? rate.toFixed(4) : rate.toFixed(4);
+            } else {
+                rate = parseFloat(customRateInput.value) || 0;
+            }
+
+            const result = amount * rate;
+            const reverseRate = rate > 0 ? (1 / rate) : 0;
+
+            // 更新畫面顯示
+            document.getElementById('fx-summary-label').textContent =
+                `${amount.toLocaleString()} ${fromCurr.name} (${fromCode}) 約可兌換為`;
+
+            // 日圓與韓元通常取整數或兩位小數，其餘取兩位小數
+            const formattedResult = result.toLocaleString('zh-TW', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            document.getElementById('fx-result-value').textContent = formattedResult;
+            document.getElementById('fx-result-currency').textContent = `${toCurr.name} (${toCode})`;
+
+            document.getElementById('fx-rate-info').textContent =
+                `目前計算匯率：1 ${fromCode} = ${rate.toFixed(4)} ${toCode}（1 ${toCode} = ${reverseRate.toFixed(4)} ${fromCode}）`;
+
+            document.getElementById('fx-rate-base-code').textContent = fromCode;
+            document.getElementById('fx-rate-target-code').textContent = toCode;
+        }
+
+        function setFxAmount(val) {
+            document.getElementById('fx-amount').value = val;
+            calculateFx(false);
+        }
+
+        function clearFxAmount() {
+            document.getElementById('fx-amount').value = '';
+            calculateFx(false);
+            document.getElementById('fx-amount').focus();
+        }
+
+        function swapFxCurrencies() {
+            const fromSelect = document.getElementById('fx-from');
+            const toSelect = document.getElementById('fx-to');
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            isCustomRateActive = false;
+            calculateFx(true);
+            showToast('已互換來源與目標幣別！');
+        }
+
+        function resetDefaultFxRate() {
+            isCustomRateActive = false;
+            calculateFx(true);
+            showToast('已恢復為內建參考匯率');
+        }
+
+        // 8. 小遊戲：蕃茄園方塊消除樂 (8x8 益智方塊放置與整行/整列消除)
+        const BOARD_SIZE = 8;
+        let gameBoard = [];
+        let gameScore = 0;
+        let gameBestScore = parseInt(localStorage.getItem('zhuling_block_best_score')) || 0;
+        let trayPieces = [null, null, null];
+        let selectedPieceIndex = 0;
+        let previousGameState = null; // 支援「悔一步」功能
+
+        // 田園主題積木造型庫 (包含形狀矩陣、主題配色與圖示)
+        const GARDEN_SHAPES = [
+            { name: '單顆紅蕃茄', icon: '🍅', bg: 'bg-tomato-500', border: 'border-tomato-700', matrix: [[1]] },
+            { name: '雙連小蕃茄', icon: '🍒', bg: 'bg-tomato-500', border: 'border-tomato-700', matrix: [[1, 1]] },
+            { name: '直立小蕃茄', icon: '🍒', bg: 'bg-tomato-500', border: 'border-tomato-700', matrix: [[1], [1]] },
+            { name: '三節竹竿橫', icon: '🎋', bg: 'bg-leaf-600', border: 'border-leaf-800', matrix: [[1, 1, 1]] },
+            { name: '三節竹竿直', icon: '🎋', bg: 'bg-leaf-600', border: 'border-leaf-800', matrix: [[1], [1], [1]] },
+            { name: '四節長竹架', icon: '🌿', bg: 'bg-leaf-600', border: 'border-leaf-800', matrix: [[1, 1, 1, 1]] },
+            { name: '四節直竹架', icon: '🌿', bg: 'bg-leaf-600', border: 'border-leaf-800', matrix: [[1], [1], [1], [1]] },
+            { name: '田字花圃', icon: '🌸', bg: 'bg-pink-500', border: 'border-pink-700', matrix: [[1, 1], [1, 1]] },
+            { name: 'L型木架', icon: '🪵', bg: 'bg-amber-600', border: 'border-amber-800', matrix: [[1, 0], [1, 0], [1, 1]] },
+            { name: '反L型木架', icon: '🪵', bg: 'bg-amber-600', border: 'border-amber-800', matrix: [[0, 1], [0, 1], [1, 1]] },
+            { name: '小轉角嫩葉', icon: '🌱', bg: 'bg-leaf-500', border: 'border-leaf-700', matrix: [[1, 1], [1, 0]] },
+            { name: '小轉角陽光', icon: '☀️', bg: 'bg-amber-500', border: 'border-amber-700', matrix: [[1, 1], [0, 1]] },
+            { name: 'T字小棚架', icon: '🌻', bg: 'bg-amber-500', border: 'border-amber-700', matrix: [[1, 1, 1], [0, 1, 0]] },
+            { name: '九宮大豐收', icon: '🧺', bg: 'bg-tomato-600', border: 'border-tomato-800', matrix: [[1, 1, 1], [1, 1, 1], [1, 1, 1]] }
+        ];
+
+        function startNewBlockGame() {
+            gameBoard = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null));
+            gameScore = 0;
+            previousGameState = null;
+            document.getElementById('game-undo-btn').disabled = true;
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            refillTrayPieces();
+            updateGameScoreDisplay();
+            renderBlockBoard();
+            renderPieceTray();
+        }
+
+        function refillTrayPieces() {
+            for (let i = 0; i < 3; i++) {
+                // 提高單格、雙格與三格積木出現機率，讓長輩玩起來更輕鬆有成就感
+                const pool = [...GARDEN_SHAPES, GARDEN_SHAPES[0], GARDEN_SHAPES[1], GARDEN_SHAPES[2], GARDEN_SHAPES[3], GARDEN_SHAPES[7]];
+                const randomShape = pool[Math.floor(Math.random() * pool.length)];
+                trayPieces[i] = JSON.parse(JSON.stringify(randomShape));
+            }
+            selectedPieceIndex = 0;
+        }
+
+        function updateGameScoreDisplay() {
+            document.getElementById('game-score').textContent = gameScore.toLocaleString();
+            if (gameScore > gameBestScore) {
+                gameBestScore = gameScore;
+                localStorage.setItem('zhuling_block_best_score', gameBestScore);
+            }
+            document.getElementById('game-best-score').textContent = gameBestScore.toLocaleString();
+        }
+
+        function renderBlockBoard() {
+            const boardEl = document.getElementById('block-board');
+            boardEl.innerHTML = '';
+
+            for (let r = 0; r < BOARD_SIZE; r++) {
+                for (let c = 0; c < BOARD_SIZE; c++) {
+                    const cellData = gameBoard[r][c];
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+
+                    if (cellData) {
+                        cell.className = `w-full h-full rounded-xl ${cellData.bg} border-b-4 ${cellData.border} flex items-center justify-center text-base sm:text-xl shadow-sm transition-transform`;
+                        cell.textContent = cellData.icon;
+                    } else {
+                        // 交錯木紋格子底色
+                        const isAlt = (r + c) % 2 === 0;
+                        cell.className = `w-full h-full rounded-xl ${isAlt ? 'bg-earth-100' : 'bg-earth-200/80'} hover:bg-leaf-100 border border-earth-300/60 flex items-center justify-center text-base sm:text-xl transition-colors`;
+                    }
+
+                    // 滑鼠移過預覽放置位置
+                    cell.addEventListener('mouseenter', () => previewPieceOnBoard(r, c));
+                    // 點擊放置積木 (支援滑鼠與觸控點擊)
+                    cell.addEventListener('click', () => handleBoardCellClick(r, c));
+
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function renderPieceTray() {
+            const trayEl = document.getElementById('piece-tray');
+            trayEl.innerHTML = '';
+
+            trayPieces.forEach((piece, idx) => {
+                const slotBtn = document.createElement('button');
+                slotBtn.type = 'button';
+
+                if (!piece) {
+                    slotBtn.disabled = true;
+                    slotBtn.className = 'h-24 sm:h-28 rounded-2xl border-2 border-dashed border-earth-300 bg-earth-100/50 flex items-center justify-center text-earth-400 text-xs sm:text-sm font-medium';
+                    slotBtn.textContent = '已放置';
+                    trayEl.appendChild(slotBtn);
+                    return;
+                }
+
+                const isSelected = (idx === selectedPieceIndex);
+                const canFitAnywhere = canPieceFitAnywhere(piece);
+
+                slotBtn.className = `p-3 rounded-2xl border-2 transition-all flex flex-col items-center justify-center min-h-[96px] sm:min-h-[108px] relative ${
+                    isSelected
+                        ? 'bg-leaf-50 border-leaf-600 ring-4 ring-leaf-500/30 shadow-md scale-[1.02]'
+                        : 'bg-white border-earth-200 hover:border-earth-400'
+                } ${!canFitAnywhere ? 'opacity-50' : ''}`;
+
+                slotBtn.onclick = () => {
+                    selectedPieceIndex = idx;
+                    renderPieceTray();
+                    document.getElementById('game-status-hint').textContent = `已選取「${piece.name}」，請點擊左側棋盤放入！`;
+                };
+
+                // 渲染迷你積木預覽網格
+                const rows = piece.matrix.length;
+                const cols = piece.matrix[0].length;
+                const miniGrid = document.createElement('div');
+                miniGrid.style.display = 'grid';
+                miniGrid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+                miniGrid.className = 'gap-1';
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const block = document.createElement('div');
+                        if (piece.matrix[r][c] === 1) {
+                            block.className = `w-6 h-6 sm:w-7 sm:h-7 rounded-md ${piece.bg} border-b-2 ${piece.border} flex items-center justify-center text-xs sm:text-sm shadow-xs`;
+                            block.textContent = piece.icon;
+                        } else {
+                            block.className = 'w-6 h-6 sm:w-7 sm:h-7';
+                        }
+                        miniGrid.appendChild(block);
+                    }
+                }
+
+                const label = document.createElement('span');
+                label.className = `mt-1.5 text-xs font-bold ${isSelected ? 'text-leaf-800' : 'text-earth-600'}`;
+                label.textContent = isSelected ? `✓ ${piece.name}` : piece.name;
+
+                slotBtn.appendChild(miniGrid);
+                slotBtn.appendChild(label);
+                trayEl.appendChild(slotBtn);
+            });
+        }
+
+        function canPlacePieceAt(piece, startR, startC) {
+            if (!piece) return false;
+            const rows = piece.matrix.length;
+            const cols = piece.matrix[0].length;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (piece.matrix[r][c] === 1) {
+                        const targetR = startR + r;
+                        const targetC = startC + c;
+                        if (targetR < 0 || targetR >= BOARD_SIZE || targetC < 0 || targetC >= BOARD_SIZE) {
+                            return false;
+                        }
+                        if (gameBoard[targetR][targetC] !== null) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
+        function canPieceFitAnywhere(piece) {
+            if (!piece) return false;
+            for (let r = 0; r < BOARD_SIZE; r++) {
+                for (let c = 0; c < BOARD_SIZE; c++) {
+                    if (canPlacePieceAt(piece, r, c)) return true;
+                }
+            }
+            return false;
+        }
+
+        function clearBoardPreview() {
+            const cells = document.getElementById('block-board').children;
+            for (let i = 0; i < cells.length; i++) {
+                cells[i].classList.remove('ring-2', 'ring-leaf-600', 'bg-leaf-200', 'ring-tomato-500', 'bg-tomato-100');
+            }
+        }
+
+        function previewPieceOnBoard(startR, startC) {
+            clearBoardPreview();
+            const piece = trayPieces[selectedPieceIndex];
+            if (!piece) return;
+
+            const isValid = canPlacePieceAt(piece, startR, startC);
+            const rows = piece.matrix.length;
+            const cols = piece.matrix[0].length;
+            const cells = document.getElementById('block-board').children;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (piece.matrix[r][c] === 1) {
+                        const tr = startR + r;
+                        const tc = startC + c;
+                        if (tr >= 0 && tr < BOARD_SIZE && tc >= 0 && tc < BOARD_SIZE) {
+                            const idx = tr * BOARD_SIZE + tc;
+                            if (isValid) {
+                                cells[idx].classList.add('ring-2', 'ring-leaf-600', 'bg-leaf-200');
+                            } else {
+                                cells[idx].classList.add('ring-2', 'ring-tomato-500', 'bg-tomato-100');
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        function handleBoardCellClick(startR, startC) {
+            const piece = trayPieces[selectedPieceIndex];
+            if (!piece) {
+                showToast('請先點選一個下方的田園積木！');
+                return;
+            }
+
+            if (!canPlacePieceAt(piece, startR, startC)) {
+                showToast('這裡空間不夠放不下喔，換個位置試試看！');
+                return;
+            }
+
+            // 儲存上一步狀態供「悔一步」使用
+            previousGameState = {
+                board: JSON.parse(JSON.stringify(gameBoard)),
+                tray: JSON.parse(JSON.stringify(trayPieces)),
+                score: gameScore,
+                selectedIdx: selectedPieceIndex
+            };
+            document.getElementById('game-undo-btn').disabled = false;
+
+            // 放置積木到棋盤上並計算基礎方塊分
+            let placedBlocks = 0;
+            const rows = piece.matrix.length;
+            const cols = piece.matrix[0].length;
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (piece.matrix[r][c] === 1) {
+                        gameBoard[startR + r][startC + c] = {
+                            icon: piece.icon,
+                            bg: piece.bg,
+                            border: piece.border
+                        };
+                        placedBlocks++;
+                    }
+                }
+            }
+            gameScore += placedBlocks * 10;
+
+            // 移除已使用的積木並自動選取下一個可用積木
+            trayPieces[selectedPieceIndex] = null;
+            const nextAvailable = trayPieces.findIndex(p => p !== null);
+            if (nextAvailable !== -1) {
+                selectedPieceIndex = nextAvailable;
+            } else {
+                // 三個都放完了，補上三塊新積木
+                refillTrayPieces();
+            }
+
+            // 檢查是否有填滿的橫排或直行需要消除
+            checkAndClearLines();
+
+            updateGameScoreDisplay();
+            renderBlockBoard();
+            renderPieceTray();
+            checkGameOverCondition();
+        }
+
+        function checkAndClearLines() {
+            const fullRows = [];
+            const fullCols = [];
+
+            // 檢查橫排
+            for (let r = 0; r < BOARD_SIZE; r++) {
+                if (gameBoard[r].every(cell => cell !== null)) {
+                    fullRows.push(r);
+                }
+            }
+
+            // 檢查直行
+            for (let c = 0; c < BOARD_SIZE; c++) {
+                let colFull = true;
+                for (let r = 0; r < BOARD_SIZE; r++) {
+                    if (gameBoard[r][c] === null) {
+                        colFull = false;
+                        break;
+                    }
+                }
+                if (colFull) {
+                    fullCols.push(c);
+                }
+            }
+
+            const totalClearedLines = fullRows.length + fullCols.length;
+            if (totalClearedLines > 0) {
+                // 清除滿排與滿行
+                fullRows.forEach(r => {
+                    for (let c = 0; c < BOARD_SIZE; c++) {
+                        gameBoard[r][c] = null;
+                    }
+                });
+                fullCols.forEach(c => {
+                    for (let r = 0; r < BOARD_SIZE; r++) {
+                        gameBoard[r][c] = null;
+                    }
+                });
+
+                // 連消加分公式：每排 100 分 * 連消倍數
+                const bonus = totalClearedLines * 100 * totalClearedLines;
+                gameScore += bonus;
+
+                const praiseText = totalClearedLines >= 2
+                    ? `🎉 太厲害了！一次消除 ${totalClearedLines} 排，獲得 +${bonus} 豐收加分！`
+                    : `🍅 漂亮！成功採收消除一整排，獲得 +${bonus} 分！`;
+                showToast(praiseText);
+                document.getElementById('game-status-hint').textContent = praiseText;
+            } else {
+                const currentPiece = trayPieces[selectedPieceIndex];
+                if (currentPiece) {
+                    document.getElementById('game-status-hint').textContent = `接著請放置「${currentPiece.name}」到棋盤上`;
+                }
+            }
+        }
+
+        function checkGameOverCondition() {
+            const remainingPieces = trayPieces.filter(p => p !== null);
+            const anyCanFit = remainingPieces.some(p => canPieceFitAnywhere(p));
+
+            if (!anyCanFit && remainingPieces.length > 0) {
+                document.getElementById('game-final-score').textContent = gameScore.toLocaleString();
+                document.getElementById('game-over-overlay').classList.remove('hidden');
+                document.getElementById('game-status-hint').textContent = '棋盤已滿，點擊「再玩一局」繼續挑戰最高分！';
+            }
+        }
+
+        function undoGameMove() {
+            if (!previousGameState) return;
+            gameBoard = previousGameState.board;
+            trayPieces = previousGameState.tray;
+            gameScore = previousGameState.score;
+            selectedPieceIndex = previousGameState.selectedIdx;
+            previousGameState = null;
+            document.getElementById('game-undo-btn').disabled = true;
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            updateGameScoreDisplay();
+            renderBlockBoard();
+            renderPieceTray();
+            showToast('已回到上一步！');
+        }
+
+        // 初始化頁面資料
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('note-date').value = new Date().toISOString().split('T')[0];
+            renderBudgetTable();
+            renderNotes();
+            initFxCalculator();
+            startNewBlockGame();
+        });
+    </script>
+</body>
 </html>
